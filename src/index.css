@@ -1,0 +1,221 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Definition of the design system. All colors, gradients, fonts, etc should be defined here. 
+All colors MUST be HSL.
+*/
+
+@layer base {
+  :root {
+    --background: 30 38% 97%;
+    --foreground: 23 44% 13%;
+    --background-gradient: linear-gradient(135deg, hsl(30 38% 97%) 0%, hsl(36 100% 97%) 25%, hsl(31 52% 92%) 75%, hsl(11 58% 95%) 100%);
+
+    --card: 36 100% 97%;
+    --card-foreground: 23 44% 13%;
+
+    --popover: 36 100% 97%;
+    --popover-foreground: 23 44% 13%;
+
+    --primary: 11 58% 60%;
+    --primary-foreground: 30 38% 97%;
+
+    --secondary: 13 26% 19%;
+    --secondary-foreground: 30 38% 97%;
+
+    --muted: 23 9% 92%;
+    --muted-foreground: 23 9% 62%;
+
+    --accent: 103 15% 52%;
+    --accent-foreground: 30 38% 97%;
+
+    --destructive: 0 70% 50%;
+    --destructive-foreground: 30 38% 97%;
+
+    --border: 23 15% 88%;
+    --input: 23 15% 90%;
+    --ring: 11 58% 60%;
+
+    --radius: 1.25rem;
+
+    /* Sophisticated earthy colors */
+    --terracotta: 11 58% 60%;
+    --terracotta-dark: 11 58% 50%;
+    --espresso: 13 26% 19%;
+    --sage-green: 103 15% 52%;
+    --soft-gold: 31 52% 65%;
+    --warm-cream: 30 38% 97%;
+    --light-sand: 36 100% 97%;
+    
+    /* Natural gradients */
+    --gradient-warm: linear-gradient(135deg, hsl(11 58% 60%) 0%, hsl(31 52% 65%) 100%);
+    --gradient-earth: linear-gradient(135deg, hsl(11 58% 60%) 0%, hsl(103 15% 52%) 100%);
+    --gradient-subtle: linear-gradient(135deg, hsl(30 38% 97%) 0%, hsl(36 100% 97%) 100%);
+    --gradient-hero: linear-gradient(135deg, hsl(11 58% 60%) 0%, hsl(31 52% 65%) 50%, hsl(103 15% 52%) 100%);
+    --gradient-card: linear-gradient(135deg, hsl(11 58% 60% / 0.05) 0%, hsl(103 15% 52% / 0.05) 100%);
+    
+    /* Warm, sophisticated shadows */
+    --shadow-terracotta: 0 8px 32px -8px hsl(11 58% 60% / 0.3);
+    --shadow-gold: 0 8px 32px -8px hsl(31 52% 65% / 0.3);
+    --shadow-sage: 0 8px 32px -8px hsl(103 15% 52% / 0.2);
+    --shadow-card: 0 2px 16px -4px hsl(13 26% 19% / 0.08);
+    
+    --sidebar-background: 0 0% 100%;
+    --sidebar-foreground: 200 30% 15%;
+    --sidebar-primary: 185 85% 45%;
+    --sidebar-primary-foreground: 0 0% 100%;
+    --sidebar-accent: 200 20% 96%;
+    --sidebar-accent-foreground: 200 30% 15%;
+    --sidebar-border: 200 20% 90%;
+    --sidebar-ring: 185 85% 45%;
+  }
+
+  .dark {
+    --background: 13 26% 12%;
+    --foreground: 30 38% 95%;
+    --background-gradient: linear-gradient(135deg, hsl(13 26% 12%) 0%, hsl(23 44% 15%) 25%, hsl(103 15% 18%) 75%, hsl(11 58% 20%) 100%);
+
+    --card: 13 26% 16%;
+    --card-foreground: 30 38% 95%;
+
+    --popover: 13 26% 16%;
+    --popover-foreground: 30 38% 95%;
+
+    --primary: 11 58% 65%;
+    --primary-foreground: 13 26% 12%;
+
+    --secondary: 30 38% 90%;
+    --secondary-foreground: 13 26% 12%;
+
+    --muted: 23 20% 22%;
+    --muted-foreground: 23 9% 65%;
+
+    --accent: 103 15% 58%;
+    --accent-foreground: 13 26% 12%;
+
+    --destructive: 0 70% 50%;
+    --destructive-foreground: 30 38% 95%;
+
+    --border: 23 20% 24%;
+    --input: 23 20% 22%;
+    --ring: 11 58% 65%;
+
+    --terracotta: 11 58% 65%;
+    --terracotta-dark: 11 58% 55%;
+    --espresso: 30 38% 90%;
+    --sage-green: 103 15% 58%;
+    --soft-gold: 31 52% 70%;
+    --warm-cream: 13 26% 12%;
+    --light-sand: 13 26% 16%;
+    
+    --gradient-warm: linear-gradient(135deg, hsl(11 58% 65%) 0%, hsl(31 52% 70%) 100%);
+    --gradient-earth: linear-gradient(135deg, hsl(11 58% 65%) 0%, hsl(103 15% 58%) 100%);
+    --gradient-subtle: linear-gradient(135deg, hsl(13 26% 12%) 0%, hsl(13 26% 16%) 100%);
+    --gradient-hero: linear-gradient(135deg, hsl(11 58% 65%) 0%, hsl(31 52% 70%) 50%, hsl(103 15% 58%) 100%);
+    --gradient-card: linear-gradient(135deg, hsl(11 58% 65% / 0.08) 0%, hsl(103 15% 58% / 0.08) 100%);
+    
+    --shadow-terracotta: 0 8px 32px -8px hsl(11 58% 65% / 0.4);
+    --shadow-gold: 0 8px 32px -8px hsl(31 52% 70% / 0.4);
+    --shadow-sage: 0 8px 32px -8px hsl(103 15% 58% / 0.3);
+    --shadow-card: 0 2px 16px -4px hsl(0 0% 0% / 0.5);
+    
+    --sidebar-background: 200 30% 10%;
+    --sidebar-foreground: 200 20% 95%;
+    --sidebar-primary: 185 85% 50%;
+    --sidebar-primary-foreground: 0 0% 100%;
+    --sidebar-accent: 200 25% 20%;
+    --sidebar-accent-foreground: 200 20% 95%;
+    --sidebar-border: 200 25% 24%;
+    --sidebar-ring: 185 85% 50%;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply text-foreground;
+    background: var(--background-gradient);
+    min-height: 100vh;
+    position: relative;
+    overflow-x: hidden;
+  }
+  
+  body::before {
+    content: '';
+    position: fixed;
+    top: -20%;
+    right: -5%;
+    width: 700px;
+    height: 700px;
+    background: radial-gradient(circle, hsl(var(--terracotta) / 0.6) 0%, hsl(var(--soft-gold) / 0.35) 35%, transparent 70%);
+    border-radius: 50%;
+    animation: float 8s ease-in-out infinite, pulse-orb 4s ease-in-out infinite;
+    z-index: 0;
+    filter: blur(50px);
+  }
+  
+  body::after {
+    content: '';
+    position: fixed;
+    bottom: -20%;
+    left: -5%;
+    width: 800px;
+    height: 800px;
+    background: radial-gradient(circle, hsl(var(--sage-green) / 0.5) 0%, hsl(var(--soft-gold) / 0.3) 35%, transparent 70%);
+    border-radius: 50%;
+    animation: float 10s ease-in-out infinite reverse, pulse-orb 5s ease-in-out infinite reverse;
+    z-index: 0;
+    filter: blur(60px);
+  }
+  
+  /* Additional orbs for richer effect */
+  body > div::before {
+    content: '';
+    position: fixed;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    width: 600px;
+    height: 600px;
+    background: radial-gradient(circle, hsl(var(--soft-gold) / 0.3) 0%, hsl(var(--terracotta) / 0.2) 40%, transparent 70%);
+    border-radius: 50%;
+    animation: float 12s ease-in-out infinite, pulse-orb 6s ease-in-out infinite;
+    z-index: 0;
+    filter: blur(70px);
+    pointer-events: none;
+  }
+  
+  #root {
+    position: relative;
+    z-index: 1;
+  }
+  
+  /* Smooth animations */
+  @keyframes float {
+    0%, 100% { transform: translate(0, 0) rotate(0deg); }
+    33% { transform: translate(20px, -20px) rotate(3deg); }
+    66% { transform: translate(-20px, -10px) rotate(-3deg); }
+  }
+  
+  @keyframes pulse-orb {
+    0%, 100% { opacity: 0.8; transform: scale(1); }
+    50% { opacity: 1; transform: scale(1.1); }
+  }
+  
+  @keyframes pulse-glow {
+    0%, 100% { box-shadow: 0 0 20px hsl(var(--teal-bright) / 0.3); }
+    50% { box-shadow: 0 0 40px hsl(var(--teal-bright) / 0.6); }
+  }
+  
+  .animate-float {
+    animation: float 3s ease-in-out infinite;
+  }
+  
+  .animate-pulse-glow {
+    animation: pulse-glow 2s ease-in-out infinite;
+  }
+}
