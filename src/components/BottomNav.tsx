@@ -12,7 +12,7 @@ export const BottomNav = () => {
   ];
 
   return (
-    <nav className="fixed bottom-0 left-0 right-0 bg-card/80 backdrop-blur-lg border-t-2 border-primary/20 z-50 safe-area-bottom shadow-[0_-4px_20px_rgba(0,0,0,0.1)]">
+    <nav className="fixed bottom-0 left-0 right-0 bg-card/80 md:backdrop-blur-lg border-t-2 border-primary/20 z-50 safe-area-bottom shadow-[0_-4px_20px_rgba(0,0,0,0.1)]">
       <div className="max-w-lg mx-auto px-3 py-3">
         <div className="flex justify-around items-center">
           {navItems.map(item => {

@@ -189,6 +189,29 @@ All colors MUST be HSL.
     pointer-events: none;
   }
   
+  /* Mobile optimizations - reduce GPU load */
+  @media (max-width: 768px) {
+    body::before {
+      width: 400px;
+      height: 400px;
+      filter: blur(20px);
+      animation: float 8s ease-in-out infinite;
+      background: radial-gradient(circle, hsl(var(--terracotta) / 0.3) 0%, hsl(var(--soft-gold) / 0.2) 35%, transparent 70%);
+    }
+    
+    body::after {
+      width: 450px;
+      height: 450px;
+      filter: blur(25px);
+      animation: float 10s ease-in-out infinite reverse;
+      background: radial-gradient(circle, hsl(var(--sage-green) / 0.25) 0%, hsl(var(--soft-gold) / 0.15) 35%, transparent 70%);
+    }
+    
+    body > div::before {
+      display: none; /* Hide third orb on mobile */
+    }
+  }
+  
   #root {
     position: relative;
     z-index: 1;
