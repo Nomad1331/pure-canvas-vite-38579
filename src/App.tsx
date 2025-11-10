@@ -11,6 +11,7 @@ import Leaderboard from "./pages/Leaderboard";
 import Auth from "./pages/Auth";
 import About from "./pages/About";
 import Privacy from "./pages/Privacy";
+import Faq from "./pages/Faq";
 import NotFound from "./pages/NotFound";
 
 const ProtectedRoute = ({ children }: { children: React.ReactNode }) => {
@@ -49,6 +50,7 @@ const App = () => (
             <Route path="/leaderboard" element={<Leaderboard />} />
             <Route path="/about" element={<About />} />
             <Route path="/privacy" element={<Privacy />} />
+            <Route path="/faq" element={<Faq />} />
             
             {/* Public log route for anonymous mode */}
             <Route path="/log" element={<Log />} />

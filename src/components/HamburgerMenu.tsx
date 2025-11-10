@@ -116,7 +116,7 @@ export const HamburgerMenu = () => {
       label: "About FlushHub",
       onClick: () => {
         setMenuOpen(false);
-        toast.info("About page coming soon!");
+        navigate('/about');
       },
     },
     {
@@ -124,7 +124,7 @@ export const HamburgerMenu = () => {
       label: "Privacy Policy",
       onClick: () => {
         setMenuOpen(false);
-        toast.info("Privacy policy coming soon!");
+        navigate('/privacy');
       },
     },
     {
@@ -132,7 +132,7 @@ export const HamburgerMenu = () => {
       label: "Help / FAQ",
       onClick: () => {
         setMenuOpen(false);
-        toast.info("Help page coming soon!");
+        navigate('/faq');
       },
     },
   ];
