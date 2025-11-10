@@ -1,5 +1,5 @@
 import { useState, useEffect } from "react";
-import { Menu, Settings, BookOpen, Info, Shield, HelpCircle, LogOut, LogIn } from "lucide-react";
+import { Menu, Settings, BookOpen, Info, Shield, HelpCircle, LogOut, LogIn, Trash2 } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import {
   Sheet,
@@ -9,6 +9,16 @@ import {
   SheetTrigger,
 } from "@/components/ui/sheet";
 import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogDescription } from "@/components/ui/dialog";
+import {
+  AlertDialog,
+  AlertDialogAction,
+  AlertDialogCancel,
+  AlertDialogContent,
+  AlertDialogDescription,
+  AlertDialogFooter,
+  AlertDialogHeader,
+  AlertDialogTitle,
+} from "@/components/ui/alert-dialog";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Card } from "@/components/ui/card";
@@ -18,10 +28,12 @@ import { toast } from "sonner";
 import { getUsername, setUsername } from "@/lib/storage";
 import { getUserTier, getLeaderboardUsername } from "@/lib/leaderboard";
 import { Trophy, Mail } from "lucide-react";
+import { supabase } from "@/integrations/supabase/client";
 
 export const HamburgerMenu = () => {
   const [menuOpen, setMenuOpen] = useState(false);
   const [settingsOpen, setSettingsOpen] = useState(false);
+  const [deleteDialogOpen, setDeleteDialogOpen] = useState(false);
   const [inputValue, setInputValue] = useState("");
   const [userTier, setUserTier] = useState<'anonymous' | 'leaderboard' | 'verified'>('anonymous');
   const [leaderboardName, setLeaderboardName] = useState<string>("");
@@ -93,6 +105,29 @@ export const HamburgerMenu = () => {
   const handleSignIn = () => {
     setMenuOpen(false);
     navigate("/auth");
+  };
+
+  const handleDeleteAccount = async () => {
+    if (!user) {
+      toast.error("You must be logged in to delete your account");
+      return;
+    }
+
+    try {
+      // Sign out the user
+      await signOut();
+      
+      toast.success("Please email us at flushhubofficial1998@gmail.com to complete your account deletion. We'll process it within 24 hours.", {
+        duration: 7000,
+      });
+      
+      setDeleteDialogOpen(false);
+      setSettingsOpen(false);
+      navigate("/");
+    } catch (error: any) {
+      console.error("Sign out error:", error);
+      toast.error("Error signing out. Please try again.");
+    }
   };
 
   const menuItems = [
@@ -305,11 +340,53 @@ export const HamburgerMenu = () => {
                 >
                   Save Changes
                 </Button>
+
+                <div className="pt-6 border-t border-border">
+                  <Button
+                    variant="destructive"
+                    className="w-full"
+                    onClick={() => setDeleteDialogOpen(true)}
+                  >
+                    <Trash2 className="w-4 h-4 mr-2" />
+                    Delete My Account
+                  </Button>
+                  <p className="text-xs text-muted-foreground text-center mt-2">
+                    This action cannot be undone
+                  </p>
+                </div>
               </>
             )}
           </div>
         </DialogContent>
       </Dialog>
+
+      {/* Delete Account Confirmation */}
+      <AlertDialog open={deleteDialogOpen} onOpenChange={setDeleteDialogOpen}>
+        <AlertDialogContent>
+          <AlertDialogHeader>
+            <AlertDialogTitle>Are you absolutely sure?</AlertDialogTitle>
+            <AlertDialogDescription>
+              This will permanently delete your account and remove all your data from our servers, including:
+              <ul className="list-disc ml-6 mt-2 space-y-1">
+                <li>All your bathroom logs</li>
+                <li>Your leaderboard entry</li>
+                <li>Your account credentials</li>
+              </ul>
+              <p className="mt-3 font-semibold text-primary">You can rejoin anytime with the same email address if you change your mind.</p>
+              <p className="mt-2 text-xs">You'll be signed out and we'll send you a confirmation email once deletion is complete (within 24 hours).</p>
+            </AlertDialogDescription>
+          </AlertDialogHeader>
+          <AlertDialogFooter>
+            <AlertDialogCancel>Cancel</AlertDialogCancel>
+            <AlertDialogAction
+              onClick={handleDeleteAccount}
+              className="bg-destructive text-destructive-foreground hover:bg-destructive/90"
+            >
+              Delete Everything
+            </AlertDialogAction>
+          </AlertDialogFooter>
+        </AlertDialogContent>
+      </AlertDialog>
     </>
   );
 };

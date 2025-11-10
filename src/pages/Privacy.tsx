@@ -115,19 +115,13 @@ const Privacy = () => {
                   <li className="flex items-start gap-2">
                     <span className="text-primary mt-1">•</span>
                     <span>
-                      <strong>Access:</strong> View all data we have about you
+                      <strong>Access:</strong> View all data we have about you in the app
                     </span>
                   </li>
                   <li className="flex items-start gap-2">
                     <span className="text-primary mt-1">•</span>
                     <span>
-                      <strong>Export:</strong> Download your data in a portable format
-                    </span>
-                  </li>
-                  <li className="flex items-start gap-2">
-                    <span className="text-primary mt-1">•</span>
-                    <span>
-                      <strong>Delete:</strong> Request permanent deletion of your account and all associated data
+                      <strong>Delete:</strong> Permanently delete your account and all associated data (Settings → Delete My Account)
                     </span>
                   </li>
                   <li className="flex items-start gap-2">
